@@ -24,7 +24,7 @@ assert.ok(projects.includes('id: "mochi-ayu"'), "missing Mochi Ayu project");
 assert.ok(projects.includes('id: "refaldo-pos"'), "missing Refaldo POS project");
 assert.ok(projects.includes('id: "chess-engine"'), "missing chess engine project");
 assert.ok(!projects.includes("FallTheGreat"), "old unverified prototype name leaked into projects");
-assert.ok(!dictionary.includes("Universitas Pamulang"), "unverified university claim leaked into dictionary");
+assert.ok(dictionary.includes("Universitas Pamulang"), "Universitas Pamulang education entry missing");
 assert.ok(!dictionary.includes("Custom Node.js ESM MCP"), "unverified MCP claim leaked into dictionary");
 assert.ok(tsconfig.includes('"reference"'), "reference folder is not excluded from TypeScript");
 

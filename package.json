@@ -8,7 +8,7 @@
     "start": "next start -p 3100",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/verify-data.test.mjs && node scripts/verify-ui-refine.test.mjs && node scripts/verify-pill-nav.test.mjs && node scripts/verify-audio.test.mjs && node scripts/verify-hero.test.mjs && node scripts/verify-ui-polish.test.mjs && node scripts/verify-mobile-trees.test.mjs"
+    "test": "node scripts/verify-data.test.mjs && node scripts/verify-ui-refine.test.mjs && node scripts/verify-pill-nav.test.mjs && node scripts/verify-audio.test.mjs && node scripts/verify-hero.test.mjs && node scripts/verify-ui-polish.test.mjs && node scripts/verify-mobile-trees.test.mjs && node scripts/verify-csp.test.mjs && node scripts/verify-about-assets.test.mjs && node scripts/verify-story.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
