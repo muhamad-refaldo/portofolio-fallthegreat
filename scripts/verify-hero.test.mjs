@@ -68,7 +68,7 @@ for (const stage of ["opening", "full", "compact"]) {
 assert.ok(!header.includes("aria-hidden={!visible}"), "hidden-header aria gate remains");
 assert.ok(!header.includes("inert={!visible}"), "hidden-header inert gate remains");
 assert.ok(/Muhamad\s*(?:<[^>]+>\s*)*Refaldo/i.test(header), "full-name wordmark missing");
-assert.ok(dictionary.includes('label: "Certificates"'), "EN certificate nav label missing");
+assert.ok(dictionary.includes('label: "Portfolio"'), "EN portfolio nav label missing");
 
 assert.ok(dictionary.includes('welcome: "Welcome to My Portfolio"'), "EN welcome copy missing");
 assert.ok(dictionary.includes('welcome: "Selamat Datang di Portofolio Saya"'), "ID welcome copy missing");
@@ -136,7 +136,7 @@ assert.ok(cropScript.includes("CROP_BOX"), "hero crop script must keep an identi
 const page = fs.readFileSync(path.join(root, "src/app/page.tsx"), "utf8");
 assert.ok(page.includes("TopographyBackdrop"), "topography backdrop missing");
 assert.ok(/min-h-\[28vh\][^"]*md:min-h-\[36vh\]/.test(page), "hero-to-story breathing room missing");
-for (const section of ["StorySection", "WorksSection", "SketchpadSection", "PostcardSection"]) {
+for (const section of ["StorySection", "PortfolioSection", "PortfolioPortalTransition", "PostcardSection"]) {
   assert.ok(fs.existsSync(path.join(root, "src/components/sections", `${section}.tsx`)), `missing section: ${section}`);
 }
 

@@ -32,4 +32,10 @@ assert.ok(css.includes('gap: 1px'), "compact mobile gap missing");
 assert.ok(!header.includes("compact-nav flex w-full"), "compact pill still stretches full width");
 assert.ok(header.includes("w-fit"), "compact pill must shrink-wrap its items");
 
+assert.ok(header.includes("compact-nav flex w-fit"), "compact pill must stay shrink-wrapped");
+assert.ok(header.includes("lg:grid lg:grid-cols-[1fr_auto_1fr]"), "desktop header must use a centred 3-column grid");
+assert.ok(header.includes("justify-self-center"), "nav pill must centre itself in the middle column");
+assert.ok(header.includes("justify-self-start") && header.includes("justify-self-end"), "brand and tools must pin to the outer columns");
+assert.ok(!header.includes("lg:flex items-center justify-between"), "flex justify-between header no longer centres the pill");
+
 console.log("pill nav checks passed");

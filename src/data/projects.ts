@@ -12,6 +12,8 @@ export type Project = {
   href?: string;
   year: string;
   category: "web" | "ai" | "ops";
+  // TODO: replace with /images/projects/*.webp screenshots once real captures exist.
+  previewImage?: string;
 };
 
 export const projects: Project[] = [
@@ -39,6 +41,7 @@ export const projects: Project[] = [
     href: "https://mochi-ayu-v2.vercel.app",
     year: "2025",
     category: "web",
+    previewImage: "/images/certificates/ms-azure.webp",
   },
   {
     id: "refaldo-pos",
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     href: "https://refaldo-kasir-01.vercel.app",
     year: "2025",
     category: "ops",
+    previewImage: "/images/certificates/ms-fabric.webp",
   },
   {
     id: "portfolio",
@@ -89,6 +93,7 @@ export const projects: Project[] = [
     href: "https://refaldo.my.id",
     year: "2025",
     category: "web",
+    previewImage: "/images/certificates/javascript-dom.webp",
   },
   {
     id: "chess-engine",
@@ -113,6 +118,7 @@ export const projects: Project[] = [
     tags: ["JavaScript", "Browser", "Personal Project"],
     year: "2026",
     category: "ai",
+    previewImage: "/images/certificates/ai-dasar.webp",
   },
   {
     id: "mochi-pos",
@@ -137,6 +143,7 @@ export const projects: Project[] = [
     tags: ["JavaScript", "Operations", "Stock"],
     year: "2026",
     category: "ops",
+    previewImage: "/images/certificates/keuangan.webp",
   },
   {
     id: "martabak-landing",
@@ -161,6 +168,7 @@ export const projects: Project[] = [
     tags: ["HTML5", "CSS3", "Bootstrap", "JavaScript"],
     year: "2025",
     category: "web",
+    previewImage: "/images/certificates/css-codepolitan.webp",
   },
   {
     id: "coffee-landing",
@@ -185,5 +193,6 @@ export const projects: Project[] = [
     tags: ["HTML5", "CSS3", "Tailwind CSS", "JavaScript"],
     year: "2025",
     category: "web",
+    previewImage: "/images/certificates/html-codepolitan.webp",
   },
 ];

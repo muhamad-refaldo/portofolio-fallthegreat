@@ -5,6 +5,7 @@ import { usePortfolio } from "@/components/site/PortfolioShell";
 import { site } from "@/data/site";
 import { PaperReveal, WaxSealBadge } from "@/components/interactive/CraftPrimitives";
 import { AirmailCard3D } from "@/components/interactive/AirmailCard3D";
+import { ContactBackdrop } from "@/components/sections/contact/ContactBackdrop";
 
 export function PostcardSection() {
   const { dictionary, lang } = usePortfolio();
@@ -39,10 +40,11 @@ export function PostcardSection() {
   };
 
   return (
-    <section id="postcard" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-28 md:py-40">
+    <section id="postcard" className="relative mx-auto max-w-6xl scroll-mt-24 overflow-hidden px-5 py-28 md:py-40">
+      <ContactBackdrop />
+      <div className="relative z-10">
       <PaperReveal>
-        <p className="font-hand text-xl font-bold" style={{ color: "var(--vermilion)" }}>{copy.pageNote}</p>
-        <h2 className="mt-1 font-serif text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+        <h2 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
           {copy.titlePre} <span className="italic" style={{ color: "var(--cobalt)" }}>{copy.titleAccent}</span>
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--graphite)" }}>{copy.subtitle}</p>
@@ -113,6 +115,7 @@ export function PostcardSection() {
         <p className="text-xs sm:text-sm">{copy.colophon} · v{site.version}</p>
         <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="font-hand text-lg font-bold underline">{copy.backTop.replace(" ↑", "")}</button>
       </footer>
+      </div>
     </section>
   );
 }

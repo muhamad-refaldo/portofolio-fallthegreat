@@ -2,10 +2,12 @@
 
 import { usePortfolio } from "@/components/site/PortfolioShell";
 import { PaperReveal } from "@/components/interactive/CraftPrimitives";
+import { AboutFolderDeck } from "@/components/sections/story/AboutFolderDeck";
 import { PortraitBio, PortraitIntro, PortraitRevealAct } from "@/components/sections/story/PortraitRevealAct";
 import { TimelineAct } from "@/components/sections/story/TimelineAct";
+import type { PortfolioTab } from "@/data/site";
 
-export function StorySection() {
+export function StorySection({ onOpenFolder }: { onOpenFolder?: (target: PortfolioTab) => void }) {
   const { dictionary } = usePortfolio();
   const copy = dictionary.story;
 
@@ -29,6 +31,10 @@ export function StorySection() {
         <div data-story-act="timeline" className="mt-24 border-t-2 border-dashed pt-12" style={{ borderColor: "var(--border-soft)" }}>
           <TimelineAct copy={copy} />
         </div>
+      </PaperReveal>
+
+      <PaperReveal delay={190}>
+        <AboutFolderDeck copy={copy} onOpenFolder={onOpenFolder} />
       </PaperReveal>
     </section>
   );

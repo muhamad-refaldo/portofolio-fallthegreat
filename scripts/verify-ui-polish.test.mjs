@@ -20,8 +20,8 @@ for (const key of ["doodleOn", "doodleOff", "doodleClear", "doodleBanner", "inkS
 }
 
 assert.ok(header.includes("overflow-hidden") && header.includes("lg:overflow-visible"), "full nav must clip controls but preserve desktop tape");
-assert.ok(header.includes("min-w-0 shrink font-serif text-sm font-bold italic"), "full nav wordmark must fit mobile");
-assert.ok(header.includes("flex shrink-0 items-center gap-1 sm:gap-2"), "full nav control group spacing missing");
+assert.ok(header.includes("min-w-0 shrink justify-self-start font-serif text-sm font-bold italic"), "full nav wordmark must fit mobile");
+assert.ok(header.includes("flex shrink-0 items-center justify-self-end gap-1 sm:gap-2"), "full nav control group spacing missing");
 assert.ok(header.includes('data-testid="mobile-menu"'), "mobile menu test hook missing");
 assert.ok(header.includes("px-1.5 uppercase sm:px-2"), "locale buttons must use compact padding");
 assert.ok(header.includes("px-2 text-sm font-bold sm:px-2.5 lg:hidden"), "hamburger padding missing");

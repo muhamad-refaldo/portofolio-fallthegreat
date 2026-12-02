@@ -1,5 +1,6 @@
 export type Lang = "en" | "id";
 export type Localized = { en: string; id: string };
+export type PortfolioTab = "projects" | "certificates";
 
 export const site = {
   name: "Muhamad Refaldo",

@@ -11,7 +11,7 @@ const timeline = read("src/components/sections/story/TimelineAct.tsx");
 const css = read("src/app/globals.css");
 const layout = story + timeline;
 
-const blocks = [...dictionary.matchAll(/\r?\n  story: \{([\s\S]*?)\r?\n  \},\r?\n  works:/g)].map((match) => match[1]);
+const blocks = [...dictionary.matchAll(/\r?\n  story: \{([\s\S]*?)\r?\n  \},\r?\n  (?:portfolio|works):/g)].map((match) => match[1]);
 assert.equal(blocks.length, 2, "expected EN and ID story blocks");
 for (const block of blocks) {
   for (const token of ["actOne:", "actTwo:", "cvUrl:", "education: [", "experience: ["]) {
@@ -44,7 +44,7 @@ for (const token of [
 ]) {
   assert.ok(layout.includes(token), `story layout missing: ${token}`);
 }
-for (const stale of ["TabId", "copy.tabs", "copy.ethos", "PolaroidWash3D", "skills", "folder", "copy.pageNote"]) {
+for (const stale of ["TabId", "copy.tabs", "copy.ethos", "PolaroidWash3D", "skills", "copy.pageNote"]) {
   assert.ok(!story.includes(stale), `StorySection still contains: ${stale}`);
 }
 for (const block of blocks) {
@@ -81,5 +81,79 @@ for (const token of ["overflow-y-auto", "max-h-[360px]", "sm:max-h-[390px]", "da
 }
 assert.ok(css.includes(".story-timeline-scroll") && css.includes("mask-image"), "timeline scroll fade CSS missing");
 assert.ok(!fs.existsSync(path.join(root, "src/components/interactive/PolaroidWash3D.tsx")), "obsolete PolaroidWash3D remains");
+
+// Babak 3 — sketchbook folder deck (4 fase: stored → peek → expanded)
+const deck = read("src/components/sections/story/AboutFolderDeck.tsx");
+assert.ok(story.includes("<AboutFolderDeck"), "folder deck not mounted in StorySection");
+for (const block of blocks) {
+  assert.ok(block.includes("folderDeck:"), "story dictionary missing folderDeck copy");
+  assert.ok(block.includes("projects: { title:") && block.includes("certificates: { title:"), "folderDeck entries incomplete");
+  assert.ok(block.includes("action: { projects:") && block.includes("openFolder:") && block.includes("closeFolder:"), "folderDeck action copy incomplete");
+}
+assert.ok(dictionary.includes("Hover to peek") && dictionary.includes("Arahkan untuk mengintip"), "bilingual folder hint missing");
+assert.ok(dictionary.includes('title: "Proyek"') && dictionary.includes('title: "Sertifikat"'), "ID folder titles missing");
+assert.ok(dictionary.includes('action: { projects: "Open Projects →"') && dictionary.includes('action: { projects: "Buka Proyek →"'), "folder action labels missing");
+for (const token of [
+  "PROJECT_FOLDER_PREVIEW_IMAGES",
+  "TODO: replace with /images/projects/*.webp screenshots",
+  "/images/certificates/ms-azure.webp",
+  "/images/certificates/ms-fabric.webp",
+  "/images/certificates/javascript-dom.webp",
+  "/images/certificates/certified-generatif-ai-muhamad-refaldo.webp",
+  "/images/certificates/certified-frontend-alibaba-cloud-muhamad-refaldo.webp",
+  "/images/certificates/cloud-ai-dicoding-muhamad-refaldo.webp",
+  'onOpenFolder?: (target: FolderTarget) => void',
+  "openPortfolio(target)",
+  "projects.length",
+  "certificates.length",
+  'type="button"',
+  'data-story-act="folder"',
+  "data-sheet",
+  "aria-label",
+  "object-cover",
+  "<article",
+  'data-state={expanded ? "expanded" : "stored"}',
+  "aria-expanded={expanded}",
+  "aria-controls={`folder-panel-${id}`}",
+  "tabIndex={expanded ? 0 : -1}",
+  'data-entered={entered ? "true" : "false"}',
+  "IntersectionObserver",
+  "boundingClientRect.top > 0",
+  "event.key !== \"Escape\"",
+  "pointerdown",
+  "contains(event.target as Node)",
+  "story-folder-action",
+  "data-accent={accent}",
+  "•••",
+  "setExpanded((current) =>",
+]) {
+  assert.ok(deck.includes(token), `folder deck missing: ${token}`);
+}
+assert.ok(!deck.includes('role="button"'), "folder deck must use real buttons");
+const folderCard = deck.slice(deck.indexOf("function FolderCard"), deck.indexOf("export function AboutFolderDeck"));
+assert.equal((folderCard.match(/<button/g) ?? []).length, 3, "FolderCard needs sheet, toggle, and action buttons");
+assert.ok(/<button[\s\S]*?data-sheet=\{SHEET_POSITIONS\[index\]\}/.test(folderCard), "sheet itself must be a button");
+assert.ok(folderCard.includes("story-folder-pocket relative flex h-full flex-col justify-end overflow-hidden"), "pocket must clip document bottoms");
+assert.ok(folderCard.includes("story-folder-flap absolute inset-x-0 bottom-0 z-20 h-[70%]"), "flap must cover ~70% of the folder body");
+assert.ok(deck.includes("grid-cols-1 gap-8 md:grid-cols-2") && deck.includes("max-w-4xl"), "folder deck layout missing");
+assert.ok(!/story-folder-stage[^\n]*overflow-hidden/.test(deck), "folder stage must not clip the fan");
+for (const token of [
+  ".story-folder-sheet",
+  ".story-folder-flap",
+  "story-sheet-drop",
+  '[data-entered="false"]',
+  '[data-entered="true"]',
+  '[data-state="expanded"]',
+  "rotateX(-14deg)",
+  "rotateX(-28deg)",
+  ".story-folder-pocket",
+  "backdrop-filter: blur(4px)",
+  ".story-folder-action",
+  ".story-folder-action-label",
+  "animation: none",
+]) {
+  assert.ok(css.includes(token), `folder CSS missing: ${token}`);
+}
+assert.ok(/@media \(prefers-reduced-motion: reduce\) \{\s*\.story-folder-sheet/.test(css), "folder reduced-motion override missing");
 
 console.log("story checks passed");

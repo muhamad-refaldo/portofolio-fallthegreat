@@ -43,9 +43,9 @@ assert.ok(!postcard.includes('"launched"'), "postcard still claims launched stat
 const page = fs.readFileSync(path.join(root, "src/app/page.tsx"), "utf8");
 assert.ok(dictionary.includes('label: "Home"'), "Home nav label missing");
 assert.ok(dictionary.includes('label: "About"'), "About nav label missing");
-assert.ok(dictionary.includes('label: "Projects"'), "Projects nav label missing");
-assert.ok(dictionary.includes('label: "Certificates"'), "EN Certificates nav label missing");
-assert.ok(dictionary.includes('label: "Sertifikat"'), "ID Sertifikat nav label missing");
+assert.ok(dictionary.includes('label: "Portfolio"'), "Portfolio nav label missing");
+assert.ok(dictionary.includes('label: "Portofolio"'), "ID Portofolio nav label missing");
+assert.ok(dictionary.includes('label: "Kontak"'), "ID Kontak nav label missing");
 assert.ok(!dictionary.includes('themePaper: "Paper"'), "Paper theme label remains");
 assert.ok(!dictionary.includes('themeChalk: "Chalk"'), "Chalk theme label remains");
 assert.ok(!page.includes("BookmarkDock"), "BookmarkDock still rendered");

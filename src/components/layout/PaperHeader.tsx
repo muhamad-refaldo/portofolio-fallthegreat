@@ -46,14 +46,14 @@ export function PaperHeader() {
             transition={transition}
           >
             <div className="px-3 pt-3 sm:px-8">
-              <div data-testid="header-bar" className="header-bar relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-2xl border-2 px-3 py-2.5 shadow-[4px_4px_0_var(--shadow-hard)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:px-5 lg:overflow-visible" style={{ backgroundColor: "var(--header-bg)", borderColor: "var(--ink)" }}>
+              <div data-testid="header-bar" className="header-bar relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-2xl border-2 px-3 py-2.5 shadow-[4px_4px_0_var(--shadow-hard)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:overflow-visible" style={{ backgroundColor: "var(--header-bg)", borderColor: "var(--ink)" }}>
                 <WashiTape color="ochre" className="absolute -top-2.5 left-12 hidden h-4 w-16 -rotate-3 lg:block" />
                 <StampPop token={stamp} />
-                <button type="button" onClick={() => scrollToSection("cover")} className="min-w-0 shrink font-serif text-sm font-bold italic tracking-tight sm:text-2xl">
+                <button type="button" onClick={() => scrollToSection("cover")} className="min-w-0 shrink justify-self-start font-serif text-sm font-bold italic tracking-tight sm:text-2xl">
                   Muhamad <span>Refaldo<span style={{ color: "var(--vermilion)" }}>.</span></span>
                 </button>
 
-                <nav className="pill-nav hidden items-center transition-all duration-300 lg:flex" aria-label={lang === "id" ? "Navigasi halaman" : "Page navigation"}>
+                <nav className="pill-nav hidden justify-self-center items-center transition-all duration-300 lg:flex" aria-label={lang === "id" ? "Navigasi halaman" : "Page navigation"}>
                   {dictionary.nav.map((item) => {
                     const active = activePage === item.id;
                     return (
@@ -65,7 +65,7 @@ export function PaperHeader() {
                   })}
                 </nav>
 
-                <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                <div className="flex shrink-0 items-center justify-self-end gap-1 sm:gap-2">
                   <div className="inline-flex rounded-full border-2 p-0.5 text-[10px] font-bold sm:text-[11px]" style={{ borderColor: "var(--ink)", backgroundColor: "var(--paper-alt)" }}>
                     {(["en", "id"] as const).map((item) => (
                       <button key={item} type="button" onClick={() => { setLang(item); setStamp((n) => n + 1); }} className="header-tool-btn min-h-9 cursor-pointer rounded-full px-1.5 uppercase sm:px-2" style={{ backgroundColor: lang === item ? "var(--vermilion)" : "transparent", color: lang === item ? "#FAF6EE" : "var(--graphite)" }} aria-pressed={lang === item}>

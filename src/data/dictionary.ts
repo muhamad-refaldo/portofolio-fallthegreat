@@ -4,9 +4,8 @@ export const en = {
   nav: [
     { id: "cover", num: "01", label: "Home" },
     { id: "story", num: "02", label: "About" },
-    { id: "works", num: "03", label: "Projects" },
-    { id: "sketchpad", num: "04", label: "Certificates" },
-    { id: "postcard", num: "05", label: "Contact" },
+    { id: "portfolio", num: "03", label: "Portfolio" },
+    { id: "postcard", num: "04", label: "Contact" },
   ],
   themePaper: "Light",
   themeChalk: "Dark",
@@ -53,6 +52,15 @@ export const en = {
       experienceHint: "Six stops, newest first.",
     },
     cvUrl: "/cv-muhamad-refaldo.pdf",
+    folderDeck: {
+      hint: "Hover to peek, click to open.",
+      items: "items",
+      projects: { title: "Projects", sub: "Real builds, sketches and shipped experiments." },
+      certificates: { title: "Certificates", sub: "Verified courses, sealed and dated." },
+      action: { projects: "Open Projects →", certificates: "Open Certificates →" },
+      openFolder: "Open folder",
+      closeFolder: "Close folder",
+    },
     education: [
       {
         title: "Universitas Pamulang",
@@ -105,6 +113,20 @@ export const en = {
         logo: "/images/logos/pos.webp",
       },
     ],
+  },
+  portfolio: {
+    title: "Portfolio",
+    subtitle: "Seven builds and twelve sealed certificates, pinned on one board.",
+    tabProjects: "Projects",
+    tabCertificates: "Certificates",
+    items: "items",
+    openFolderNote: "Opened from the About folder deck.",
+    portalLabel: "PORTFOLIO",
+    portalHint: "Scroll to explore",
+    detail: "Details →",
+    divider: "Certificates →",
+    railPrev: "Previous cards",
+    railNext: "Next cards",
   },
   works: {
     pageNote: "Page 03 — Pinned studio works",
@@ -183,11 +205,10 @@ export const en = {
 
 export const id: Dictionary = {
   nav: [
-    { id: "cover", num: "01", label: "Home" },
-    { id: "story", num: "02", label: "About" },
-    { id: "works", num: "03", label: "Projects" },
-    { id: "sketchpad", num: "04", label: "Sertifikat" },
-    { id: "postcard", num: "05", label: "Contact" },
+    { id: "cover", num: "01", label: "Beranda" },
+    { id: "story", num: "02", label: "Tentang" },
+    { id: "portfolio", num: "03", label: "Portofolio" },
+    { id: "postcard", num: "04", label: "Kontak" },
   ],
   themePaper: "Light",
   themeChalk: "Dark",
@@ -234,6 +255,15 @@ export const id: Dictionary = {
       experienceHint: "Enam langkah, terbaru lebih dulu.",
     },
     cvUrl: "/cv-muhamad-refaldo.pdf",
+    folderDeck: {
+      hint: "Arahkan untuk mengintip, klik untuk membuka.",
+      items: "item",
+      projects: { title: "Proyek", sub: "Karya nyata, sketsa, dan eksperimen yang sudah rilis." },
+      certificates: { title: "Sertifikat", sub: "Kelas terverifikasi, tersegel dan bertanggal." },
+      action: { projects: "Buka Proyek →", certificates: "Buka Sertifikat →" },
+      openFolder: "Buka map",
+      closeFolder: "Tutup map",
+    },
     education: [
       {
         title: "Universitas Pamulang",
@@ -286,6 +316,20 @@ export const id: Dictionary = {
         logo: "/images/logos/pos.webp",
       },
     ],
+  },
+  portfolio: {
+    title: "Portofolio",
+    subtitle: "Tujuh karya dan dua belas sertifikat tersegel, tertempel di satu papan.",
+    tabProjects: "Proyek",
+    tabCertificates: "Sertifikat",
+    items: "item",
+    openFolderNote: "Dibuka dari dek map About.",
+    portalLabel: "PORTFOLIO",
+    portalHint: "Gulir untuk menjelajah",
+    detail: "Detail →",
+    divider: "Sertifikat →",
+    railPrev: "Kartu sebelumnya",
+    railNext: "Kartu selanjutnya",
   },
   works: {
     pageNote: "Halaman 03 — Papan karya studio",

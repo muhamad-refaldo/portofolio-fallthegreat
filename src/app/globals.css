@@ -590,3 +590,605 @@ button, a, [role="button"], input[type="button"], input[type="submit"] {
 .story-timeline-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Tahap 2A — portfolio portal zoom band */
+.portfolio-portal {
+  position: relative;
+  z-index: 20;
+  margin-bottom: -100dvh;
+  background: transparent;
+  pointer-events: none;
+  --board-bg: #16181d;
+  --board-ink: #faf6ee;
+}
+
+[data-theme="chalk"] .portfolio-portal {
+  --board-bg: #faf6ee;
+  --board-ink: #16181d;
+}
+
+.portfolio-stage {
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-portal {
+    margin-bottom: 0;
+  }
+}
+
+.portfolio-portal__stage {
+  background: var(--board-bg);
+  will-change: opacity;
+}
+
+/* soft vertical blend from the About canvas into the contrast board */
+.portfolio-portal__fade {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 7rem;
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--board-bg) 55%, transparent) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .portfolio-portal__fade {
+    height: 9rem;
+  }
+}
+
+.portfolio-portal__contours {
+  stroke: var(--board-ink);
+}
+
+.portfolio-portal__canvas {
+  display: block;
+}
+
+.portfolio-portal__word {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 384px;
+  font-weight: 800;
+  letter-spacing: 0;
+  fill: var(--board-ink);
+  user-select: none;
+}
+
+/* Inside the O hole the ink bleed is gone, so the next band (heading) must already be visible. */
+.portfolio-portal__stage[data-solid="true"] {
+  opacity: 1;
+}
+
+.portfolio-portal__hint {
+  position: absolute;
+  bottom: clamp(2.5rem, 8vh, 5rem);
+  z-index: 3;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--board-ink) 72%, transparent);
+}
+
+.portfolio-portal[data-still="true"] {
+  height: auto;
+  padding-block: 4rem;
+}
+
+.portfolio-portal[data-still="true"] .portfolio-portal__stage {
+  position: static;
+  height: auto;
+  min-height: 42vh;
+}
+
+/* Tahap 2A — portfolio tab stage */
+.portfolio-tab {
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+/* Tahap 2B — sticky horizontal rail */
+.portfolio-runway {
+  background: var(--bg);
+}
+
+.portfolio-stage {
+  isolation: isolate;
+}
+
+.portfolio-rail-viewport {
+  overflow: hidden;
+}
+
+.portfolio-backdrop-host {
+  --bd-ink: #16181d;
+  --bd-accent: var(--vermilion);
+  --rail-x: 0;
+  --mouse-x: 0;
+  --mouse-y: 0;
+  --phase: 0;
+  --glow-x: 50%;
+  --glow-y: 50%;
+}
+
+.portfolio-backdrop-host[data-phase="certificates"] {
+  --bd-accent: var(--cobalt);
+}
+
+[data-theme="chalk"] .portfolio-backdrop-host {
+  --bd-ink: #faf6ee;
+}
+
+.portfolio-backdrop__far,
+.portfolio-backdrop__mid,
+.portfolio-backdrop__watermark {
+  position: absolute;
+  inset: -6%;
+}
+
+.portfolio-backdrop__far {
+  transform: translate3d(calc(var(--rail-x) * -0.12px + var(--mouse-x) * 0.4px), calc(var(--mouse-y) * 0.4px), 0);
+}
+
+.portfolio-backdrop__mid,
+.portfolio-backdrop__ruler {
+  transform: translate3d(calc(var(--rail-x) * -0.36px + var(--mouse-x)), var(--mouse-y), 0);
+}
+
+.portfolio-backdrop__ruler {
+  display: block;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 45%, transparent 100%);
+}
+
+.portfolio-backdrop__watermark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(calc(var(--rail-x) * -0.3px), 0, 0);
+  transition: transform 120ms linear;
+}
+
+.portfolio-backdrop__mark {
+  position: absolute;
+  width: 94%;
+  max-height: 34%;
+  opacity: 0.084;
+  transition: opacity 600ms ease;
+}
+
+.portfolio-backdrop__mark--projects {
+  opacity: calc(0.084 * (1 - var(--phase)));
+}
+
+.portfolio-backdrop__mark--certificates {
+  opacity: calc(0.084 * var(--phase));
+}
+
+.portfolio-backdrop__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 340px at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--bd-accent) 16%, transparent), transparent 70%);
+}
+
+/* Contact — elastic dot grid + floating postal accents */
+.contact-backdrop {
+  --bd-ink: #16181d;
+  --px: 0;
+  --py: 0;
+}
+
+[data-theme="chalk"] .contact-backdrop {
+  --bd-ink: #faf6ee;
+}
+
+.contact-backdrop__dots {
+  opacity: 0.9;
+}
+
+.contact-backdrop__accents {
+  position: absolute;
+  inset: 0;
+  color: var(--bd-ink);
+}
+
+.contact-backdrop__accent {
+  position: absolute;
+  opacity: 0.14;
+  transition: transform 120ms linear;
+}
+
+.contact-backdrop__accent--stamp {
+  top: 9%;
+  right: 4%;
+  width: 108px;
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -10px), 0);
+}
+
+.contact-backdrop__accent--flight {
+  bottom: 14%;
+  left: 2%;
+  width: 240px;
+  opacity: 0.13;
+  transform: translate3d(calc(var(--px) * 18px), calc(var(--py) * 18px), 0);
+}
+
+.contact-backdrop__accent--coords {
+  right: 6%;
+  bottom: 8%;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  opacity: 0.18;
+  transform: translate3d(calc(var(--px) * 26px), calc(var(--py) * 26px), 0);
+}
+
+@media (max-width: 767px) {
+  .contact-backdrop__accent--stamp {
+    width: 76px;
+  }
+
+  .contact-backdrop__accent--flight {
+    width: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-backdrop__accent {
+    transition: none;
+  }
+}
+
+.portfolio-rail {
+  padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
+  will-change: transform;
+}
+
+.portfolio-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-3px);
+}
+
+.portfolio-arrow {
+  position: static;
+  z-index: 20;
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 2px 3px 0 var(--shadow-hard);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.portfolio-arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.portfolio-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.portfolio-progress {
+  transition: width 90ms linear;
+}
+
+.portfolio-content {
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
+
+.portfolio-rail-viewport {
+  min-height: 0;
+}
+
+.portfolio-divider {
+  display: flex;
+  width: 130px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-inline: 2px dashed var(--border-soft);
+  text-align: center;
+}
+
+.portfolio-divider-chip {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.portfolio-divider-label {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .portfolio-rail {
+    padding-inline: calc(50vw - min(41vw, 160px));
+  }
+
+  .portfolio-arrow {
+    height: 2rem;
+    width: 2rem;
+    font-size: 1rem;
+  }
+
+  .portfolio-card h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Reduced motion keeps the flow static: rail becomes a swipeable overflow strip. */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-runway {
+    height: auto;
+  }
+
+  .portfolio-stage {
+    position: static;
+    height: auto;
+    padding-block: 4rem;
+    overflow: visible;
+  }
+
+  .portfolio-rail-viewport {
+    overflow: visible;
+  }
+
+  .portfolio-rail {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block-end: 0.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .portfolio-content {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card,
+  .portfolio-arrow,
+  .portfolio-progress,
+  .portfolio-tab {
+    transition: none;
+  }
+
+  .portfolio-rail {
+    will-change: auto;
+  }
+}
+
+/* Babak 3 — sketchbook folder deck (4 fase: stored → peek → expanded) */
+.story-folder-sheet {
+  left: 50%;
+  transform: translate(calc(-50% + var(--sheet-x, 0px)), var(--sheet-y, 0px)) rotate(var(--sheet-r, 0deg)) scale(var(--sheet-s, 1));
+  transform-origin: 50% 100%;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  pointer-events: none;
+}
+
+.story-folder-sheet[data-sheet="left"] {
+  --sheet-r: -1.5deg;
+  --sheet-x: -6px;
+  --sheet-y: 0px;
+}
+
+.story-folder-sheet[data-sheet="mid"] {
+  --sheet-r: 0deg;
+  --sheet-x: 0px;
+  --sheet-y: 0px;
+}
+
+.story-folder-sheet[data-sheet="right"] {
+  --sheet-r: 1.5deg;
+  --sheet-x: 6px;
+  --sheet-y: 0px;
+}
+
+.story-folder[data-state="expanded"] .story-folder-sheet {
+  z-index: 26;
+  pointer-events: auto;
+}
+
+/* Entrance: dokumen melayang di atas mulut map lalu meluncur turun */
+[data-entered="false"] .story-folder-sheet {
+  transform: translate(calc(-50% + var(--sheet-x, 0px)), -95px) rotate(3deg);
+  opacity: 0;
+}
+
+[data-entered="true"] .story-folder-sheet {
+  animation: story-sheet-drop 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+[data-entered="true"] .story-folder-sheet[data-sheet="left"] {
+  animation-delay: var(--folder-delay, 0ms);
+}
+
+[data-entered="true"] .story-folder-sheet[data-sheet="mid"] {
+  animation-delay: calc(var(--folder-delay, 0ms) + 90ms);
+}
+
+[data-entered="true"] .story-folder-sheet[data-sheet="right"] {
+  animation-delay: calc(var(--folder-delay, 0ms) + 180ms);
+}
+
+@keyframes story-sheet-drop {
+  from {
+    transform: translate(calc(-50% + var(--sheet-x, 0px)), -95px) rotate(3deg);
+    opacity: 0;
+  }
+}
+
+/* Fase hover: dokumen mengintip keluar mulut map */
+@media (hover: hover) and (pointer: fine) {
+  .story-folder:not([data-state="expanded"]):hover .story-folder-sheet[data-sheet="left"],
+  .story-folder:not([data-state="expanded"]):focus-within .story-folder-sheet[data-sheet="left"] {
+    --sheet-r: -5deg;
+    --sheet-x: -46px;
+    --sheet-y: -56px;
+  }
+
+  .story-folder:not([data-state="expanded"]):hover .story-folder-sheet[data-sheet="mid"],
+  .story-folder:not([data-state="expanded"]):focus-within .story-folder-sheet[data-sheet="mid"] {
+    --sheet-r: 0deg;
+    --sheet-x: 0px;
+    --sheet-y: -56px;
+  }
+
+  .story-folder:not([data-state="expanded"]):hover .story-folder-sheet[data-sheet="right"],
+  .story-folder:not([data-state="expanded"]):focus-within .story-folder-sheet[data-sheet="right"] {
+    --sheet-r: 5deg;
+    --sheet-x: 46px;
+    --sheet-y: -56px;
+  }
+
+  .story-folder:not([data-state="expanded"]):hover .story-folder-flap,
+  .story-folder:not([data-state="expanded"]):focus-within .story-folder-flap {
+    transform: perspective(900px) rotateX(-14deg);
+  }
+}
+
+/* Fase expanded: dokumen mekar lebar */
+.story-folder[data-state="expanded"] .story-folder-sheet[data-sheet="left"] {
+  --sheet-r: -14deg;
+  --sheet-x: -84px;
+  --sheet-y: -110px;
+}
+
+.story-folder[data-state="expanded"] .story-folder-sheet[data-sheet="mid"] {
+  --sheet-r: 0deg;
+  --sheet-x: 0px;
+  --sheet-y: -130px;
+  --sheet-s: 1.06;
+}
+
+.story-folder[data-state="expanded"] .story-folder-sheet[data-sheet="right"] {
+  --sheet-r: 14deg;
+  --sheet-x: 84px;
+  --sheet-y: -110px;
+}
+
+@media (max-width: 767px) {
+  .story-folder[data-state="expanded"] .story-folder-sheet[data-sheet="left"] {
+    --sheet-r: -12deg;
+    --sheet-x: -46px;
+    --sheet-y: -96px;
+  }
+
+  .story-folder[data-state="expanded"] .story-folder-sheet[data-sheet="mid"] {
+    --sheet-y: -112px;
+    --sheet-s: 1.03;
+  }
+
+  .story-folder[data-state="expanded"] .story-folder-sheet[data-sheet="right"] {
+    --sheet-r: 12deg;
+    --sheet-x: 46px;
+    --sheet-y: -96px;
+  }
+}
+
+.story-folder-flap {
+  transform: perspective(900px) rotateX(0deg);
+  transform-origin: 50% 100%;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.story-folder[data-state="expanded"] .story-folder-flap {
+  transform: perspective(900px) rotateX(-28deg);
+}
+
+.story-folder-pocket {
+  clip-path: polygon(0 11%, 50% 0, 100% 11%, 100% 100%, 0 100%);
+  background: color-mix(in srgb, var(--card-bg) 78%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.story-folder-arrow {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-folder[data-state="expanded"] .story-folder-arrow {
+  padding-right: 0;
+}
+
+.story-folder[data-state="expanded"] .story-folder-pocket {
+  padding-bottom: 3.75rem;
+}
+
+.story-folder-action {
+  background: var(--card-bg);
+  color: var(--ink);
+  transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.story-folder-action-label {
+  display: none;
+}
+
+.story-folder-action:hover {
+  transform: translateY(-1px);
+}
+
+.story-folder[data-state="expanded"] .story-folder-action-compact {
+  display: none;
+}
+
+.story-folder[data-state="expanded"] .story-folder-action-label {
+  display: inline;
+}
+
+.story-folder[data-state="expanded"] .story-folder-action[data-accent="vermilion"] {
+  background: var(--vermilion);
+  color: #faf6ee;
+}
+
+.story-folder[data-state="expanded"] .story-folder-action[data-accent="cobalt"] {
+  background: var(--cobalt);
+  color: #faf6ee;
+}
+
+[data-theme="chalk"] .story-folder[data-state="expanded"] .story-folder-action {
+  color: #16181d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-folder-sheet,
+  .story-folder-flap,
+  .story-folder-arrow,
+  .story-folder-action {
+    transition: none;
+  }
+
+  .story-folder:hover .story-folder-flap,
+  .story-folder:focus-within .story-folder-flap,
+  .story-folder[data-state="expanded"] .story-folder-flap {
+    transform: none;
+  }
+
+  [data-entered="false"] .story-folder-sheet {
+    transform: translate(calc(-50% + var(--sheet-x, 0px)), var(--sheet-y, 0px)) rotate(var(--sheet-r, 0deg));
+    opacity: 1;
+  }
+
+  [data-entered="true"] .story-folder-sheet {
+    animation: none;
+  }
+}

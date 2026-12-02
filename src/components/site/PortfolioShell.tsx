@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { dictionaries, type Dictionary } from "@/data/dictionary";
-import type { Lang } from "@/data/site";
+import type { Lang, PortfolioTab } from "@/data/site";
 import { playStudioSound } from "@/lib/audio";
 
 type Theme = "paper" | "chalk";
@@ -19,6 +19,10 @@ type PortfolioContextValue = {
   soundOn: boolean;
   activePage: string;
   scrollToSection: (id: string) => void;
+  portfolioTab: PortfolioTab;
+  portfolioJump: number;
+  settlePortfolioTab: (tab: PortfolioTab) => void;
+  openPortfolio: (tab: PortfolioTab) => void;
 };
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -34,6 +38,10 @@ const INITIAL_PORTFOLIO_VALUE: PortfolioContextValue = {
   soundOn: true,
   activePage: "cover",
   scrollToSection: () => {},
+  portfolioTab: "projects",
+  portfolioJump: 0,
+  settlePortfolioTab: () => {},
+  openPortfolio: () => {},
 };
 
 const FULL_PROGRESS = 0.45;
@@ -65,6 +73,8 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [soundOn] = useState(true);
   const [activePage, setActivePage] = useState("cover");
+  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>("projects");
+  const [portfolioJump, setPortfolioJump] = useState(0);
   const themeOverridden = useRef(false);
   const stageRef = useRef<NavStage>("opening");
 
@@ -117,6 +127,8 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
     setNavStage(stage);
   }, []);
 
+  const settlePortfolioTab = useCallback((tab: PortfolioTab) => setPortfolioTab(tab), []);
+
   useEffect(() => {
     if (!ready) return;
     let frame = 0;
@@ -160,19 +172,29 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   }, [publishStage, ready, reducedMotion]);
 
   useEffect(() => {
-    const ids = ["cover", "story", "works", "sketchpad", "postcard"];
+    const marks = () => {
+      const portal = document.querySelector<HTMLElement>('[data-portal="runway"]');
+      const list: { id: string; top: number }[] = [];
+      for (const id of ["cover", "story", "portfolio", "postcard"]) {
+        const element = document.getElementById(id);
+        if (element) list.push({ id, top: element.offsetTop });
+      }
+      if (portal) list.push({ id: "portfolio", top: portal.offsetTop });
+      return list.sort((a, b) => a.top - b.top);
+    };
     const onScroll = () => {
       const y = window.scrollY + window.innerHeight * 0.36;
       let current = "cover";
-      for (const id of ids) {
-        const element = document.getElementById(id);
-        if (element && y >= element.offsetTop) current = id;
-      }
+      for (const mark of marks()) if (y >= mark.top) current = mark.id;
       setActivePage(current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const value = useMemo<PortfolioContextValue>(
@@ -197,8 +219,16 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
         playStudioSound(soundOn, "tap");
         document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
       },
+      portfolioTab,
+      portfolioJump,
+      settlePortfolioTab,
+      openPortfolio: (tab) => {
+        setPortfolioTab(tab);
+        setPortfolioJump((n) => n + 1);
+        playStudioSound(soundOn, "tap");
+      },
     }) : INITIAL_PORTFOLIO_VALUE,
-    [activePage, lang, navStage, ready, reducedMotion, soundOn, theme],
+    [activePage, lang, navStage, portfolioJump, portfolioTab, ready, reducedMotion, settlePortfolioTab, soundOn, theme],
   );
 
   return <PortfolioContext.Provider value={value}>{children}</PortfolioContext.Provider>;
