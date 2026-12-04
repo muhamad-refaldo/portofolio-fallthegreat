@@ -70,7 +70,7 @@ for (const token of [
   "aria-selected",
   'id="portfolio-rail"',
   "portfolio-rail flex flex-nowrap items-stretch gap-6 lg:gap-7",
-  "w-[82vw] max-w-[320px] shrink-0 flex-col",
+  "w-[82vw] max-w-[320px] shrink-0 cursor-pointer flex-col",
   "md:w-[295px]",
   "xl:w-[325px]",
   "flex flex-nowrap justify-center gap-2",
@@ -162,5 +162,60 @@ assert.ok(cbackdrop.includes("contact-backdrop__accent--stamp") && cbackdrop.inc
 assert.ok(postcard.includes("ContactBackdrop") && postcard.includes("overflow-hidden"), "contact backdrop not mounted");
 assert.ok(postcard.includes('className="relative z-10"'), "postcard content must sit above the backdrop");
 assert.ok(!postcard.includes("copy.pageNote"), "page label must be removed from the contact header");
+
+
+// Tahap 2C — detail dialog + lightbox
+const projectModal = read("src/components/sections/portfolio/ProjectDetailModal.tsx");
+const lightbox = read("src/components/sections/portfolio/CertificateLightbox.tsx");
+for (const token of ["createPortal", 'role="dialog"', 'aria-modal="true"', "aria-labelledby", "AnimatePresence", "ArrowLeft", "ArrowRight", "useDialogLock"]) {
+  assert.ok(projectModal.includes(token), `project modal missing: ${token}`);
+  assert.ok(lightbox.includes(token), `lightbox missing: ${token}`);
+}
+const dialogLock = read("src/components/sections/portfolio/useDialogLock.ts");
+for (const token of ["body.style.overflow", "preventScroll", "paddingRight", "Escape"]) {
+  assert.ok(dialogLock.includes(token), `dialog lock missing: ${token}`);
+}
+assert.ok(projectModal.includes("project.href") && projectModal.includes("copy.visit") && projectModal.includes("copy.status"), "project CTA/status missing");
+assert.ok(lightbox.includes("object-contain") && lightbox.includes("copy.zoomIn") && lightbox.includes("copy.verify"), "lightbox zoom/verify missing");
+assert.ok(!lightbox.includes("rotateX") && !lightbox.includes("glare"), "hover tilt must be removed");
+assert.ok(section.includes("ProjectModalHost") && section.includes("CertificateLightboxHost"), "dialogs not mounted");
+assert.ok(section.includes("setOpenProject(index)") && section.includes("setOpenCert(index)"), "triggers not wired");
+assert.ok(section.includes("stepProject") && section.includes("stepCert"), "dialog stepping missing");
+assert.equal((dictionary.match(/projectTag:/g) ?? []).length, 2, "modal copy must be bilingual");
+for (const key of ["certTag:", "highlights:", "stack:", "visit:", "status:", "prev:", "next:", "close:", "zoomIn:", "zoomFit:", "verify:", "issued:"]) {
+  assert.equal((dictionary.match(new RegExp(key, "g")) ?? []).length, 2, `${key} must exist in both languages`);
+}
+assert.ok(css.includes(".cert-frame"), "certframe styles missing");
+
+
+// Tahap 2C+ — flip card & certificate copy quality
+const certs = read("src/data/certificates.ts");
+assert.equal((certs.match(/^  \{/gm) ?? []).length, 12, "certificate count changed");
+assert.ok(!certs.includes('"Certified Frontend Developer"'), "Alibaba title not corrected");
+assert.ok(certs.includes('"Alibaba Cloud Certified Developer"'), "Alibaba title missing");
+assert.ok(!/(^|\s)Al\s/.test(certs) && !/(^|\s)Ul\s/.test(certs), "Al/Ul typos in certificate copy");
+for (const field of ["summary", "highlights", "skills"]) {
+  assert.equal((certs.match(new RegExp("^    " + field + ":", "gm")) ?? []).length, 12, field + " must exist on all 12 certificates");
+}
+for (const block of certs.split(/^  \{$/m).slice(1)) {
+  const en = block.slice(block.indexOf("en: [") + 5, block.indexOf("id: ["));
+  const id = block.slice(block.indexOf("id: ["), block.indexOf("skills:"));
+  assert.ok((en.match(/^            "/gm) ?? []).length >= 3, "EN highlights need 3+ points");
+  assert.ok((id.match(/^            "/gm) ?? []).length >= 3, "ID highlights need 3+ points");
+  assert.ok((block.match(/^    skills: \[.*\],$/m) ?? []).length === 1, "skills array missing");
+}
+assert.ok(lightbox.includes("aria-pressed={flipped}") && lightbox.includes("copy.flipBack"), "flip button contract missing");
+assert.ok(lightbox.includes("cert-flip__face--back") && lightbox.includes("certificate.highlights[lang]"), "flip back face missing");
+assert.ok(lightbox.includes('toLowerCase() === "f"'), "keyboard F shortcut missing");
+assert.ok(lightbox.includes("certificate.duration"), "duration badge missing");
+assert.ok(!lightbox.includes("rotateX") && !lightbox.includes("glare"), "hover tilt must be removed");
+assert.ok(!lightbox.includes("onPointerMove"), "pointer tilt handlers must be gone");
+assert.ok(lightbox.includes("copy.clickFlip") && lightbox.includes("copy.clickBack"), "flip hints missing");
+assert.ok(lightbox.includes('onClick={flip}'), "card click must flip");
+assert.equal((dictionary.match(/clickBack:/g) ?? []).length, 2, "flip hint copy must be bilingual");
+for (const token of [".cert-flip__inner", "rotateY(180deg)", "backface-visibility: hidden", "perspective: 1400px", ".cert-note__skill", ".cert-flip__hint"]) {
+  assert.ok(css.includes(token), "flip CSS missing: " + token);
+}
+assert.equal((dictionary.match(/flipBack:/g) ?? []).length, 2, "flip labels must be bilingual");
 
 console.log("portfolio checks passed");

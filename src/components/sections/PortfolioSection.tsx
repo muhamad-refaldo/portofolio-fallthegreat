@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePortfolio } from "@/components/site/PortfolioShell";
 import { certificates } from "@/data/certificates";
 import { projects } from "@/data/projects";
 import type { PortfolioTab } from "@/data/site";
 import { PortfolioBackdrop } from "@/components/sections/portfolio/PortfolioBackdrop";
+import { ProjectModalHost } from "@/components/sections/portfolio/ProjectDetailModal";
+import { CertificateLightboxHost } from "@/components/sections/portfolio/CertificateLightbox";
 
 const DESKTOP_TRAVEL = 1.45;
 const MOBILE_TRAVEL = 0.72;
@@ -34,6 +36,8 @@ export function PortfolioSection() {
   const tabRef = useRef<PortfolioTab>(portfolioTab);
   const backdropRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [openProject, setOpenProject] = useState<number | null>(null);
+  const [openCert, setOpenCert] = useState<number | null>(null);
 
   useEffect(() => {
     tabRef.current = portfolioTab;
@@ -211,6 +215,13 @@ export function PortfolioSection() {
     window.scrollBy({ top: direction * delta, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
+  const stepProject = useCallback((direction: 1 | -1) => {
+    setOpenProject((current) => (current === null ? current : (current + direction + projects.length) % projects.length));
+  }, []);
+  const stepCert = useCallback((direction: 1 | -1) => {
+    setOpenCert((current) => (current === null ? current : (current + direction + certificates.length) % certificates.length));
+  }, []);
+
   const tabs: { id: PortfolioTab; label: string; count: number; accent: string }[] = [
     { id: "projects", label: copy.tabProjects, count: projects.length, accent: "var(--vermilion)" },
     { id: "certificates", label: copy.tabCertificates, count: certificates.length, accent: "var(--cobalt)" },
@@ -287,7 +298,8 @@ export function PortfolioSection() {
               <article
                 key={project.id}
                 data-rail-card
-                className="portfolio-card sketch-card flex w-[82vw] max-w-[320px] shrink-0 flex-col overflow-hidden bg-[var(--card-bg)] md:w-[295px] md:max-w-none xl:w-[325px]"
+                onClick={() => setOpenProject(index)}
+                className="portfolio-card sketch-card flex w-[82vw] max-w-[320px] shrink-0 cursor-pointer flex-col overflow-hidden bg-[var(--card-bg)] md:w-[295px] md:max-w-none xl:w-[325px]"
               >
                 <div className="relative aspect-[16/9] max-h-[145px] w-full overflow-hidden border-b-2 xl:max-h-[165px]" style={{ borderColor: "var(--ink)" }}>
                   <Image src={project.previewImage ?? "/images/certificates/ms-azure.webp"} alt="" fill sizes="(max-width: 767px) 295px, 325px" loading="eager" className="object-cover" />
@@ -304,6 +316,10 @@ export function PortfolioSection() {
                     type="button"
                     data-portfolio-detail-type="project"
                     data-portfolio-detail-id={project.id}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setOpenProject(index);
+                    }}
                     className="sketch-btn mt-auto self-start px-3 py-1.5 font-hand text-sm font-bold" data-card-footer
                     style={{ backgroundColor: "var(--vermilion)", color: "#FAF6EE" }}
                   >
@@ -323,7 +339,8 @@ export function PortfolioSection() {
                 key={certificate.id}
                 data-rail-card
                 data-hook={index === 0 ? "cert-start" : undefined}
-                className="portfolio-card sketch-card flex w-[82vw] max-w-[320px] shrink-0 flex-col overflow-hidden bg-[var(--card-bg)] md:w-[295px] md:max-w-none xl:w-[325px]"
+                onClick={() => setOpenCert(index)}
+                className="portfolio-card sketch-card flex w-[82vw] max-w-[320px] shrink-0 cursor-pointer flex-col overflow-hidden bg-[var(--card-bg)] md:w-[295px] md:max-w-none xl:w-[325px]"
               >
                 <div className="relative aspect-[16/9] max-h-[145px] w-full overflow-hidden border-b-2 xl:max-h-[165px]" style={{ borderColor: "var(--ink)" }}>
                   <Image src={certificate.image} alt={certificate.alt[lang]} fill sizes="(max-width: 767px) 295px, 325px" loading="eager" className="object-cover" />
@@ -339,6 +356,10 @@ export function PortfolioSection() {
                     type="button"
                     data-portfolio-detail-type="certificate"
                     data-portfolio-detail-id={certificate.id}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setOpenCert(index);
+                    }}
                     className="sketch-btn mt-auto self-start px-3 py-1.5 font-hand text-sm font-bold" data-card-footer
                     style={{ backgroundColor: "var(--cobalt)", color: "#FAF6EE" }}
                   >
@@ -353,6 +374,29 @@ export function PortfolioSection() {
       </div>
 
       <p className="portfolio-divider-label font-hand" aria-hidden="true">{copy.divider}</p>
+
+      <ProjectModalHost
+        open={openProject !== null}
+        project={projects[openProject ?? 0]}
+        index={openProject ?? 0}
+        total={projects.length}
+        lang={lang}
+        copy={copy.modal}
+        reducedMotion={reducedMotion}
+        onClose={() => setOpenProject(null)}
+        onStep={stepProject}
+      />
+      <CertificateLightboxHost
+        open={openCert !== null}
+        certificate={certificates[openCert ?? 0]}
+        index={openCert ?? 0}
+        total={certificates.length}
+        lang={lang}
+        copy={copy.modal}
+        reducedMotion={reducedMotion}
+        onClose={() => setOpenCert(null)}
+        onStep={stepCert}
+      />
     </section>
   );
 }
